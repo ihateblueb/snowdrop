@@ -15,6 +15,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import site.remlit.snowdrop.DebugLogRoute
 import site.remlit.snowdrop.DebugStorageRoute
+import site.remlit.snowdrop.DebugTokenSigninRoute
 import site.remlit.snowdrop.component.NavigationBackButton
 import site.remlit.snowdrop.component.ViewSurface
 import site.remlit.snowdrop.util.LocalNavController
@@ -38,6 +39,7 @@ import snowdrop.shared.generated.resources.icon_chevron_right_24px
 import snowdrop.shared.generated.resources.icon_refresh_24px
 import snowdrop.shared.generated.resources.logs
 import snowdrop.shared.generated.resources.reset_feature_determinations
+import snowdrop.shared.generated.resources.signin_with_token
 import snowdrop.shared.generated.resources.storage
 import snowdrop.shared.generated.resources.toggle_logged_in_state
 
@@ -91,6 +93,19 @@ fun DebugView() = ViewSurface {
 					},
 					modifier = Modifier.clickable {
 						navHandler.navigate(DebugLogRoute)
+					}
+				)
+			}
+		}
+		item {
+			Card {
+				ListItem(
+					headlineContent = { Text(stringResource(Res.string.signin_with_token)) },
+					trailingContent = {
+						Icon(painterResource(Res.drawable.icon_chevron_right_24px), null)
+					},
+					modifier = Modifier.clickable {
+						navHandler.navigate(DebugTokenSigninRoute)
 					}
 				)
 			}

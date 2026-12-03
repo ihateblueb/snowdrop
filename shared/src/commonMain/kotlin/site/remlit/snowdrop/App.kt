@@ -107,6 +107,7 @@ import site.remlit.snowdrop.view.*
 import site.remlit.snowdrop.view.debug.DebugLogView
 import site.remlit.snowdrop.view.debug.DebugView
 import site.remlit.snowdrop.view.debug.DebugStorageView
+import site.remlit.snowdrop.view.debug.DebugTokenSigninView
 import site.remlit.snowdrop.view.settings.*
 import site.remlit.snowdrop.view.settings.about.AboutInstanceView
 import site.remlit.snowdrop.view.settings.about.AboutSettingsView
@@ -198,7 +199,8 @@ object DebugRoute
 data class DebugStorageRoute(val storage: Int)
 @Serializable
 object DebugLogRoute
-
+@Serializable
+object DebugTokenSigninRoute
 
 val bottomNavEnterAnimation = fadeIn() + slideInVertically(initialOffsetY = { it })
 val bottomNavExitAnimation = slideOutVertically(targetOffsetY = { it }) + fadeOut()
@@ -286,6 +288,7 @@ fun App() = safe {
 		atRoute<DebugRoute>(currentDest) ||
 		atRoute<DebugStorageRoute>(currentDest) ||
 		atRoute<DebugLogRoute>(currentDest) ||
+		atRoute<DebugTokenSigninRoute>(currentDest) ||
 		atRoute<StatusMediaAttachmentRoute>(currentDest) ||
 		atRoute<ReportRoute>(currentDest)
 
@@ -603,6 +606,7 @@ fun App() = safe {
 							DebugStorageView(args.storage)
 						}
 						transitionedComposable<DebugLogRoute> { DebugLogView() }
+						transitionedComposable<DebugTokenSigninRoute> { DebugTokenSigninView() }
 					}
 				}
 			}
