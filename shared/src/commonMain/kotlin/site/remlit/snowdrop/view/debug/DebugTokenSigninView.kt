@@ -77,17 +77,6 @@ fun DebugTokenSigninView() = ViewSurface {
 		navigationIcon = { NavigationBackButton() },
 		title = {
 			Text(stringResource(Res.string.signin_with_token))
-		},
-		actions = {
-			Button(onClick = {
-				clipboardManager.setText(
-					AnnotatedString(
-						json.encodeToString(logs.toList())
-					)
-				)
-			}) {
-				Text("Copy")
-			}
 		}
 	)
 
