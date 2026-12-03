@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.stringResource
 import site.remlit.snowdrop.component.dropdown.PreparedDropdownMenu
+import site.remlit.snowdrop.util.extension.getPreparedDropdownMenuItemShape
 import site.remlit.snowdrop.util.extension.getPreparedDropdownMenuItemShapes
 import site.remlit.snowdrop.util.getFeature
 import snowdrop.shared.generated.resources.Res
@@ -54,11 +55,10 @@ fun VisibilityPicker(
 		fun VisibilityDropdownItem(vis: String, index: Int) {
 			DropdownMenuItem(
 				enabled = true,
-				selected = visibility == vis,
 				onClick = { onSetVisibility(vis); onSetExpanded(!expanded) },
 				leadingIcon = { Visibility(vis) },
-				colors = MenuDefaults.selectableItemColors(),
-				shapes = visibilities.getPreparedDropdownMenuItemShapes(index),
+				colors = MenuDefaults.itemColors(),
+				shape = visibilities.getPreparedDropdownMenuItemShape(index),
 				contentPadding = PaddingValues(horizontal = 10.dp, vertical = 5.dp),
 				text = {
 					Column(modifier = Modifier.padding(vertical = 5.dp)) {
@@ -98,8 +98,8 @@ fun VisibilityPicker(
 				checked = false,
 				onCheckedChange = { onSetLocal(!local) },
 				leadingIcon = { Visibility("local") },
-				colors = MenuDefaults.selectableItemColors(),
-				shapes = MenuItemShapes(MenuDefaults.standaloneGroupShape, MenuDefaults.standaloneGroupShape),
+				colors = MenuDefaults.itemColors(),
+				shape = MenuDefaults.itemShape(0, 1),
 				contentPadding = PaddingValues(horizontal = 10.dp, vertical = 5.dp),
 				text = {
 					Text(
