@@ -7,6 +7,7 @@
 - Page indicator to the top of the status attachments viewer
 - Circular avatar option
 - Option to toggle the pills on the navbar
+- Option to toggle dividers
 
 ### Fixed
 - 1 dp missing padding on dropdowns on the top and bottom

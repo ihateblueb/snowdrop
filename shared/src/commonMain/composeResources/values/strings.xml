@@ -119,6 +119,7 @@
 	<string name="using_on_a_nonamoled_screen_may_cause_contrast_issues">Using on a non-AMOLED screen may cause contrast issues</string>
 	<string name="show_navigation_bar_labels">Show navigation bar labels</string>
 	<string name="show_navigation_bar_pills">Show navigation bar pills</string>
+	<string name="show_dividers_between_posts">Show dividers between posts</string>
 	<string name="show_send_post_at_bottom_of_composer">Show send post button at bottom of composer</string>
 	<string name="always_show_compose_button">Always show compose button</string>
 	<string name="navigation_bar_tab_order">Navigation bar tab order</string>

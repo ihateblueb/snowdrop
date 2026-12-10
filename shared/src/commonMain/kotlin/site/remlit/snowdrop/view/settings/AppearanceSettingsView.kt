@@ -72,6 +72,7 @@ import snowdrop.shared.generated.resources.mentions_will_be_shown_separately
 import snowdrop.shared.generated.resources.navigation_bar_tab_order
 import snowdrop.shared.generated.resources.remove_mentions_from_the_start_of_posts
 import snowdrop.shared.generated.resources.reorder
+import snowdrop.shared.generated.resources.show_dividers_between_posts
 import snowdrop.shared.generated.resources.show_navigation_bar_labels
 import snowdrop.shared.generated.resources.show_navigation_bar_pills
 import snowdrop.shared.generated.resources.show_send_post_at_bottom_of_composer
@@ -172,8 +173,8 @@ fun AppearanceSettingsView() = ViewSurface {
 				.collectAsStateWithLifecycle(false)
 
 			Card(
-				modifier = Modifier.listItemClip(1, 5).padding(bottom = 2.dp),
-				shape = ListItemShape(1, 5),
+				modifier = Modifier.listItemClip(1, 6).padding(bottom = 2.dp),
+				shape = ListItemShape(1, 6),
 			) {
 				ListItem(
 					headlineContent = { Text(stringResource(Res.string.always_show_compose_button)) },
@@ -195,8 +196,8 @@ fun AppearanceSettingsView() = ViewSurface {
 				.collectAsStateWithLifecycle(false)
 
 			Card(
-				modifier = Modifier.listItemClip(2, 5).padding(bottom = 2.dp),
-				shape = ListItemShape(2, 5),
+				modifier = Modifier.listItemClip(2, 6).padding(bottom = 2.dp),
+				shape = ListItemShape(2, 6),
 			) {
 				ListItem(
 					headlineContent = { Text(stringResource(Res.string.show_send_post_at_bottom_of_composer)) },
@@ -218,8 +219,8 @@ fun AppearanceSettingsView() = ViewSurface {
 				.collectAsStateWithLifecycle(true)
 
 			Card(
-				modifier = Modifier.listItemClip(3, 5).padding(bottom = 2.dp),
-				shape = ListItemShape(3, 5),
+				modifier = Modifier.listItemClip(3, 6).padding(bottom = 2.dp),
+				shape = ListItemShape(3, 6),
 			) {
 				ListItem(
 					headlineContent = { Text(stringResource(Res.string.show_navigation_bar_labels)) },
@@ -241,8 +242,8 @@ fun AppearanceSettingsView() = ViewSurface {
 				.collectAsStateWithLifecycle(true)
 
 			Card(
-				modifier = Modifier.listItemClip(4, 5).padding(bottom = 10.dp),
-				shape = ListItemShape(4, 5),
+				modifier = Modifier.listItemClip(4, 6).padding(bottom = 2.dp),
+				shape = ListItemShape(4, 6),
 			) {
 				ListItem(
 					headlineContent = { Text(stringResource(Res.string.show_navigation_bar_pills)) },
@@ -254,6 +255,29 @@ fun AppearanceSettingsView() = ViewSurface {
 					},
 					modifier = Modifier.clickable {
 						blockingSettings.putBoolean("show_navigation_bar_pills", !showNavigationBarPills)
+					},
+					colors = ListItemDefaults.colors().copy(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)
+				)
+			}
+		}
+		item {
+			val showDividers by settings.getBooleanFlow("show_dividers", true)
+				.collectAsStateWithLifecycle(true)
+
+			Card(
+				modifier = Modifier.listItemClip(5, 6).padding(bottom = 10.dp),
+				shape = ListItemShape(5, 6),
+			) {
+				ListItem(
+					headlineContent = { Text(stringResource(Res.string.show_dividers_between_posts)) },
+					trailingContent = {
+						Switch(
+							showDividers,
+							onCheckedChange = { blockingSettings.putBoolean("show_dividers", it) }
+						)
+					},
+					modifier = Modifier.clickable {
+						blockingSettings.putBoolean("show_dividers", !showDividers)
 					},
 					colors = ListItemDefaults.colors().copy(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)
 				)
