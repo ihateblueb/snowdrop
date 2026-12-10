@@ -73,6 +73,7 @@ import snowdrop.shared.generated.resources.navigation_bar_tab_order
 import snowdrop.shared.generated.resources.remove_mentions_from_the_start_of_posts
 import snowdrop.shared.generated.resources.reorder
 import snowdrop.shared.generated.resources.show_navigation_bar_labels
+import snowdrop.shared.generated.resources.show_navigation_bar_pills
 import snowdrop.shared.generated.resources.show_send_post_at_bottom_of_composer
 import snowdrop.shared.generated.resources.star
 import snowdrop.shared.generated.resources.use_amoled_dark_theme
@@ -171,8 +172,8 @@ fun AppearanceSettingsView() = ViewSurface {
 				.collectAsStateWithLifecycle(false)
 
 			Card(
-				modifier = Modifier.listItemClip(1, 4).padding(bottom = 2.dp),
-				shape = ListItemShape(1, 4),
+				modifier = Modifier.listItemClip(1, 5).padding(bottom = 2.dp),
+				shape = ListItemShape(1, 5),
 			) {
 				ListItem(
 					headlineContent = { Text(stringResource(Res.string.always_show_compose_button)) },
@@ -194,8 +195,8 @@ fun AppearanceSettingsView() = ViewSurface {
 				.collectAsStateWithLifecycle(false)
 
 			Card(
-				modifier = Modifier.listItemClip(2, 4).padding(bottom = 2.dp),
-				shape = ListItemShape(2, 4),
+				modifier = Modifier.listItemClip(2, 5).padding(bottom = 2.dp),
+				shape = ListItemShape(2, 5),
 			) {
 				ListItem(
 					headlineContent = { Text(stringResource(Res.string.show_send_post_at_bottom_of_composer)) },
@@ -217,8 +218,8 @@ fun AppearanceSettingsView() = ViewSurface {
 				.collectAsStateWithLifecycle(true)
 
 			Card(
-				modifier = Modifier.listItemClip(3, 4).padding(bottom = 10.dp),
-				shape = ListItemShape(3, 4),
+				modifier = Modifier.listItemClip(3, 5).padding(bottom = 2.dp),
+				shape = ListItemShape(3, 5),
 			) {
 				ListItem(
 					headlineContent = { Text(stringResource(Res.string.show_navigation_bar_labels)) },
@@ -230,6 +231,29 @@ fun AppearanceSettingsView() = ViewSurface {
 					},
 					modifier = Modifier.clickable {
 						blockingSettings.putBoolean("show_navigation_bar_labels", !showNavigationBarLabels)
+					},
+					colors = ListItemDefaults.colors().copy(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)
+				)
+			}
+		}
+		item {
+			val showNavigationBarPills by settings.getBooleanFlow("show_navigation_bar_pills", true)
+				.collectAsStateWithLifecycle(true)
+
+			Card(
+				modifier = Modifier.listItemClip(4, 5).padding(bottom = 10.dp),
+				shape = ListItemShape(4, 5),
+			) {
+				ListItem(
+					headlineContent = { Text(stringResource(Res.string.show_navigation_bar_pills)) },
+					trailingContent = {
+						Switch(
+							showNavigationBarPills,
+							onCheckedChange = { blockingSettings.putBoolean("show_navigation_bar_pills", it) }
+						)
+					},
+					modifier = Modifier.clickable {
+						blockingSettings.putBoolean("show_navigation_bar_pills", !showNavigationBarPills)
 					},
 					colors = ListItemDefaults.colors().copy(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)
 				)

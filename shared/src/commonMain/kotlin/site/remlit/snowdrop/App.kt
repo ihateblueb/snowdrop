@@ -32,8 +32,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemColors
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.SnackbarHost
@@ -51,6 +54,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.style.TextOverflow
@@ -335,6 +339,8 @@ fun App() = safe {
 				.collectAsStateWithLifecycle(defaultNavigationBarOrder)
 			val showNavigationBarLabels by remember { settings.getBooleanFlow("show_navigation_bar_labels", true) }
 				.collectAsStateWithLifecycle(true)
+			val showNavigationBarPills by remember { settings.getBooleanFlow("show_navigation_bar_pills", true) }
+				.collectAsStateWithLifecycle(true)
 			val hideUnreadNotificationsBadge by remember { settings.getBooleanFlow("hide_unread_notifications_badge", false) }
 				.collectAsStateWithLifecycle(false)
 
@@ -386,7 +392,9 @@ fun App() = safe {
 													overflow = TextOverflow.Ellipsis,
 													maxLines = 1
 												)
-										}
+										},
+										colors = if (!showNavigationBarPills) NavigationBarItemDefaults.colors().copy(selectedIndicatorColor = Color.Transparent)
+										else NavigationBarItemDefaults.colors()
 									)
 								}
 						}
@@ -423,7 +431,9 @@ fun App() = safe {
 												overflow = TextOverflow.Ellipsis,
 												maxLines = 1
 											)
-									}
+									},
+									colors = if (!showNavigationBarPills) NavigationRailItemDefaults.colors().copy(selectedIndicatorColor = Color.Transparent)
+									else NavigationRailItemDefaults.colors()
 								)
 							}
 					}

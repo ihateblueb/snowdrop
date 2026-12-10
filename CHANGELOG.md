@@ -6,6 +6,7 @@
 - Alternative heart icon for the like button
 - Page indicator to the top of the status attachments viewer
 - Circular avatar option
+- Option to toggle the pills on the navbar
 
 ### Fixed
 - 1 dp missing padding on dropdowns on the top and bottom
