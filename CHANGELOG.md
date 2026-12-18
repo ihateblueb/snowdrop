@@ -8,14 +8,16 @@
 - Circular avatar option
 - Option to toggle the pills on the navbar
 - Option to toggle dividers
+- Debug page to sign in with a token
 
 ### Fixed
 - 1 dp missing padding on dropdowns on the top and bottom
-- Reactions feature enabled when using Hollo
+- Reactions feature when using Hollo
 
 ### Changed
 - The visibility picker in Composing settings is now the same as the post composer. It looks nicer, and it floats.
 - Sizing and padding on switch/logout buttons in settings
+- Reactions view tabs can now be navigated with swiped
 
 ## [0.0.10-alpha]
 
