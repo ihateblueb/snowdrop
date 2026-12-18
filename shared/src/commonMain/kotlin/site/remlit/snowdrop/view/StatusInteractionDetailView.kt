@@ -2,10 +2,13 @@ package site.remlit.snowdrop.view
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryScrollableTabRow
@@ -15,7 +18,6 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -123,9 +125,10 @@ fun StatusInteractionDetailView(
 			}
 		}
 		InteractionViewType.Reaction -> {
-			var currentTab by remember { mutableStateOf<String?>(null) }
 			val reactions = remember { mutableStateListOf<Reaction>() }
 			val tabs = remember { mutableStateListOf<String>() }
+
+			val pager = rememberPagerState(0) { tabs.size }
 
 			LaunchedEffect(Unit) {
 				coroutineScope.launch {
@@ -143,48 +146,54 @@ fun StatusInteractionDetailView(
 					reactions.forEach {
 						if (!tabs.contains(it.name)) tabs.add(it.name)
 					}
-
-					currentTab = tabs.firstOrNull()
 				}
 			}
 
 
 			if (!reactions.isEmpty()) {
-				key(currentTab) {
-					PrimaryScrollableTabRow(
-						selectedTabIndex = if (currentTab != null) tabs.indexOf(currentTab) else 0,
-						edgePadding = 15.dp
-					) {
-						tabs.forEach { tab ->
-							val reaction = reactions.first { it.name == tab }
-							val count = reactions.count { it.name == tab }
+				PrimaryScrollableTabRow(
+					selectedTabIndex = pager.currentPage,
+					edgePadding = 15.dp
+				) {
+					tabs.forEach { tab ->
+						val reaction = reactions.first { it.name == tab }
+						val count = reactions.count { it.name == tab }
 
-							Tab(
-								selected = currentTab == tab,
-								onClick = { currentTab = tab },
-								text = {
-									Row(
-										horizontalArrangement = Arrangement.spacedBy(5.dp)
-									) {
-										site.remlit.snowdrop.component.Reaction(
-											Status.Reaction(
-												count = count.toLong(),
-												me = false,
-												name = reaction.name,
-												url = reaction.url,
-												staticUrl = reaction.staticUrl
-											)
-										)
-
-										Text("$count")
-									}
+						Tab(
+							selected = tabs[pager.currentPage] == tab,
+							onClick = {
+								coroutineScope.launch {
+									pager.animateScrollToPage(tabs.indexOf(tab))
 								}
-							)
-						}
+							},
+							text = {
+								Row(
+									horizontalArrangement = Arrangement.spacedBy(5.dp)
+								) {
+									site.remlit.snowdrop.component.Reaction(
+										Status.Reaction(
+											count = count.toLong(),
+											me = false,
+											name = reaction.name,
+											url = reaction.url,
+											staticUrl = reaction.staticUrl
+										)
+									)
+
+									Text("$count")
+								}
+							}
+						)
 					}
-					LazyColumn {
+				}
+				HorizontalPager(
+					state = pager
+				) { page ->
+					LazyColumn(
+						modifier = Modifier.fillMaxHeight()
+					) {
 						items(
-							items = reactions.filter { it.name == currentTab },
+							items = reactions.filter { it.name == tabs[page] },
 							key = { it.account.id }
 						) {
 							AccountRow(account = it.account)
