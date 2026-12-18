@@ -1,5 +1,6 @@
 package site.remlit.snowdrop.view
 
+import androidx.compose.foundation.gestures.stopScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -163,6 +164,7 @@ fun StatusInteractionDetailView(
 							selected = tabs[pager.currentPage] == tab,
 							onClick = {
 								coroutineScope.launch {
+									pager.stopScroll()
 									pager.animateScrollToPage(tabs.indexOf(tab))
 								}
 							},
