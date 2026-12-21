@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenuItem
@@ -27,6 +28,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.russhwolf.settings.ExperimentalSettingsApi
 import kotlinx.coroutines.launch
@@ -70,8 +72,11 @@ import site.remlit.snowdrop.util.vibrateError
 import site.remlit.snowdrop.util.vibrateSoft
 import site.remlit.snowdrop.view.InteractionViewType
 import snowdrop.shared.generated.resources.Res
+import snowdrop.shared.generated.resources.are_you_sure_you_want_to_pin_this_post
+import snowdrop.shared.generated.resources.are_you_sure_you_want_to_unpin_this_post
 import snowdrop.shared.generated.resources.bite_post
 import snowdrop.shared.generated.resources.bookmark
+import snowdrop.shared.generated.resources.cancel
 import snowdrop.shared.generated.resources.copy_link
 import snowdrop.shared.generated.resources.delete
 import snowdrop.shared.generated.resources.edit
@@ -111,6 +116,7 @@ import snowdrop.shared.generated.resources.translate
 import snowdrop.shared.generated.resources.unbookmark
 import snowdrop.shared.generated.resources.unmute_conversation
 import snowdrop.shared.generated.resources.unpin
+import snowdrop.shared.generated.resources.yes
 
 @OptIn(ExperimentalSettingsApi::class)
 @Composable
@@ -138,6 +144,7 @@ fun StatusFooter(
 	var showEmojiPicker by remember { mutableStateOf(false) }
 
 	var showDropdown by remember { mutableStateOf(false) }
+	var showConfirmPin by remember { mutableStateOf(false) }
 
 	// Translation state
 	var hasBeenTranslated by rememberSaveable { mutableStateOf(false) }
@@ -589,20 +596,8 @@ fun StatusFooter(
 						},
 						shape = MenuDefaults.middleItemShape,
 						onClick = {
-							coroutineScope.launch {
-								vibrate(true, haptics)
-								showDropdown = false
-
-								val res = if (!realStatus.pinned) pinStatus(realStatus.id)
-								else unpinStatus(realStatus.id)
-								if (res.error || res.response == null) {
-									res.handleError(snackbarController)
-									vibrateError(haptics)
-									return@launch
-								}
-
-								updateStatus(false)
-							}
+							showConfirmPin = true
+							showDropdown = false
 						}
 					)
 
@@ -642,6 +637,51 @@ fun StatusFooter(
 				}
 			}
 		}
+	}
+
+	if (showConfirmPin) {
+		AlertDialog(
+			text = {
+				if (!realStatus.pinned) Text(stringResource(Res.string.are_you_sure_you_want_to_pin_this_post))
+				else Text(stringResource(Res.string.are_you_sure_you_want_to_unpin_this_post))
+			},
+			onDismissRequest = {
+				showConfirmPin = !showConfirmPin
+			},
+			dismissButton = {
+				TextButton(
+					onClick = { showConfirmPin = !showConfirmPin }
+				) {
+					Text(stringResource(Res.string.cancel))
+				}
+			},
+			confirmButton = {
+				TextButton(
+					onClick = {
+						coroutineScope.launch {
+							vibrate(true, haptics)
+							showConfirmPin = false
+
+							val res = if (!realStatus.pinned) pinStatus(realStatus.id)
+							else unpinStatus(realStatus.id)
+							if (res.error || res.response == null) {
+								res.handleError(snackbarController)
+								vibrateError(haptics)
+								return@launch
+							}
+
+							updateStatus(false)
+						}
+					}
+				) {
+					Text(stringResource(Res.string.yes))
+				}
+			},
+			properties = DialogProperties(
+				dismissOnBackPress = true,
+				dismissOnClickOutside = true
+			)
+		)
 	}
 
 	EmojiPicker(

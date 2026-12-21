@@ -9,6 +9,7 @@
 - Option to toggle the pills on the navbar
 - Option to toggle dividers
 - Debug page to sign in with a token
+- Confirmation dialog when pinning/unpinning posts
 
 ### Fixed
 - 1 dp missing padding on dropdowns on the top and bottom
