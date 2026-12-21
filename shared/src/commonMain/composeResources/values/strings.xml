@@ -208,6 +208,8 @@
 	<string name="are_you_sure_you_want_to_unmute_x">Are you sure you want to unmute {handle}?</string>
 	<string name="are_you_sure_you_want_to_block_x">Are you sure you want to block {handle}?</string>
 	<string name="are_you_sure_you_want_to_unblock_x">Are you sure you want to unblock {handle}?</string>
+	<string name="are_you_sure_you_want_to_boost_this_post">Are you sure you want to boost this post?</string>
+	<string name="are_you_sure_you_want_to_unboost_this_post">Are you sure you want to unboost this post?</string>
 	<string name="are_you_sure_you_want_to_pin_this_post">Are you sure you want to pin this post?</string>
 	<string name="are_you_sure_you_want_to_unpin_this_post">Are you sure you want to unpin this post?</string>
 

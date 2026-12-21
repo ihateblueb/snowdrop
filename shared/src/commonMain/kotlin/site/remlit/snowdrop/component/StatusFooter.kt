@@ -72,7 +72,9 @@ import site.remlit.snowdrop.util.vibrateError
 import site.remlit.snowdrop.util.vibrateSoft
 import site.remlit.snowdrop.view.InteractionViewType
 import snowdrop.shared.generated.resources.Res
+import snowdrop.shared.generated.resources.are_you_sure_you_want_to_boost_this_post
 import snowdrop.shared.generated.resources.are_you_sure_you_want_to_pin_this_post
+import snowdrop.shared.generated.resources.are_you_sure_you_want_to_unboost_this_post
 import snowdrop.shared.generated.resources.are_you_sure_you_want_to_unpin_this_post
 import snowdrop.shared.generated.resources.bite_post
 import snowdrop.shared.generated.resources.bookmark
@@ -145,6 +147,7 @@ fun StatusFooter(
 
 	var showDropdown by remember { mutableStateOf(false) }
 	var showConfirmPin by remember { mutableStateOf(false) }
+	var showBoostDialog by remember { mutableStateOf(false) }
 
 	// Translation state
 	var hasBeenTranslated by rememberSaveable { mutableStateOf(false) }
@@ -228,20 +231,7 @@ fun StatusFooter(
 
 		FooterButton(
 			onClick = c@{
-				vibrate(!realStatus.reblogged, haptics)
-
-				coroutineScope.launch {
-					val res: ApiResponse<Status> = if (realStatus.reblogged) unreblogStatus(realStatus.id)
-					else reblogStatus(realStatus.id)
-					if (res.error || res.response == null) {
-						res.handleError(snackbarController)
-						vibrateError(haptics)
-						return@launch
-					}
-
-					if (rebloggingAccount?.id == currentAccount?.id) updateStatus(true)
-					else updateStatus(false)
-				}
+				showBoostDialog = true
 			},
 			colors = if (realStatus.reblogged) ButtonDefaults.textButtonColors(
 				contentColor = BoostColor()
@@ -637,6 +627,53 @@ fun StatusFooter(
 				}
 			}
 		}
+	}
+
+	if (showBoostDialog) {
+		// TODO: make this have the ability to quote and have it pop up on long click too
+		AlertDialog(
+			text = {
+				if (!realStatus.reblogged) Text(stringResource(Res.string.are_you_sure_you_want_to_boost_this_post))
+				else Text(stringResource(Res.string.are_you_sure_you_want_to_unboost_this_post))
+			},
+			onDismissRequest = {
+				showBoostDialog = !showBoostDialog
+			},
+			dismissButton = {
+				TextButton(
+					onClick = { showBoostDialog = !showBoostDialog }
+				) {
+					Text(stringResource(Res.string.cancel))
+				}
+			},
+			confirmButton = {
+				TextButton(
+					onClick = {
+						coroutineScope.launch {
+							vibrate(!realStatus.reblogged, haptics)
+							showBoostDialog = false
+
+							val res: ApiResponse<Status> = if (realStatus.reblogged) unreblogStatus(realStatus.id)
+							else reblogStatus(realStatus.id)
+							if (res.error || res.response == null) {
+								res.handleError(snackbarController)
+								vibrateError(haptics)
+								return@launch
+							}
+
+							if (rebloggingAccount?.id == currentAccount?.id) updateStatus(true)
+							else updateStatus(false)
+						}
+					}
+				) {
+					Text(stringResource(Res.string.yes))
+				}
+			},
+			properties = DialogProperties(
+				dismissOnBackPress = true,
+				dismissOnClickOutside = true
+			)
+		)
 	}
 
 	if (showConfirmPin) {
