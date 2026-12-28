@@ -18,6 +18,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.russhwolf.settings.ExperimentalSettingsApi
 import org.jetbrains.compose.resources.stringResource
 import site.remlit.snowdrop.component.NavigationBackButton
 import site.remlit.snowdrop.component.SettingOrder
@@ -36,6 +37,7 @@ import snowdrop.shared.generated.resources.posts_per_page
 import snowdrop.shared.generated.resources.timeline
 import kotlin.math.roundToInt
 
+@OptIn(ExperimentalSettingsApi::class)
 @Composable
 fun TimelineSettingsView() = ViewSurface {
 	val navHandler = LocalNavController.current

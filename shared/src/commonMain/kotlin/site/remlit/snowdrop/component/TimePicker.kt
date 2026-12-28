@@ -6,7 +6,7 @@ import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TimePickerDialog
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.stringResource
 import snowdrop.shared.generated.resources.Res
@@ -19,7 +19,7 @@ fun TimePickerModal(
 	onConfirm: (hour: Int, minute: Int) -> Unit,
 	onDismiss: () -> Unit
 ) {
-	val currentTime = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())
+	val currentTime = Clock.System.now().toLocalDateTime(TimeZoneContext.System.currentTimeZone())
 	val timePickerState = rememberTimePickerState(initialHour = currentTime.hour, initialMinute = currentTime.minute)
 
 	TimePickerDialog(

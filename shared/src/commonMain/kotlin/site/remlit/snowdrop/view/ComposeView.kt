@@ -97,7 +97,7 @@ import io.github.vinceglb.filekit.mimeType
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.datetime.DateTimeUnit
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.offsetIn
 import kotlinx.datetime.plus
 import kotlinx.datetime.toLocalDateTime
@@ -891,7 +891,7 @@ fun ComposeView(
 					onConfirm = {
 						if (it == null) return@DatePickerModal
 
-						val currentTimeInstant = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())
+						val currentTimeInstant = Clock.System.now().toLocalDateTime(TimeZoneContext.System.currentTimeZone())
 						if (it < currentTimeInstant.date.toEpochDays() * 86400000) {
 							showInvalidTimeAlert = !showInvalidTimeAlert
 							return@DatePickerModal
@@ -926,7 +926,7 @@ fun ComposeView(
 						showTimePicker = false
 
 						// fuck you google. and jetbrains too honestly this library fucking sucks
-						val offset = scheduledTimeInstant.offsetIn(TimeZone.currentSystemDefault())
+						val offset = scheduledTimeInstant.offsetIn(TimeZoneContext.System.currentTimeZone())
 
 						val scheduledTimePlusTzOffset = scheduledTimeInstant
 							.plus(hour, DateTimeUnit.HOUR)

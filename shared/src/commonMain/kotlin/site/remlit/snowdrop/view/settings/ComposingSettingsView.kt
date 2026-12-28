@@ -1,3 +1,5 @@
+@file:Suppress("DEPRECATION")
+
 package site.remlit.snowdrop.view.settings
 
 import androidx.compose.animation.AnimatedVisibility
@@ -35,6 +37,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.russhwolf.settings.ExperimentalSettingsApi
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -61,6 +64,7 @@ import snowdrop.shared.generated.resources.icon_keyboard_arrow_up_24px
 import snowdrop.shared.generated.resources.warn_when_posting_publicly
 import snowdrop.shared.generated.resources.whenever_you_post_publicly_a_confirmation_dialog_will_pop_up
 
+@OptIn(ExperimentalSettingsApi::class)
 @Composable
 fun ComposingSettingsView() = ViewSurface {
 	val navHandler = LocalNavController.current
