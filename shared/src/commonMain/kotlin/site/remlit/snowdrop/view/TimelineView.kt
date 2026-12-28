@@ -304,7 +304,7 @@ fun TimelineView() = ViewSurface {
 						3 -> __translation_global
 
 						4 -> __translation_bookmarks
-						5 -> lists?.first { it.id == timelineListId }?.title ?: __translation_list
+						5 -> lists?.firstOrNull { it.id == timelineListId }?.title ?: __translation_list
 						else -> ""
 					}
 				}
