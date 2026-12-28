@@ -15,6 +15,7 @@
 ### Fixed
 - 1 dp missing padding on dropdowns on the top and bottom
 - Reactions feature when using Hollo
+- Crash with lists not being found when rendering the timeline title
 
 ### Changed
 - The visibility picker in Composing settings is now the same as the post composer. It looks nicer, and it floats.
