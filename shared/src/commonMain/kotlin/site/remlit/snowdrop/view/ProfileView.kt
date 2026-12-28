@@ -106,6 +106,7 @@ import site.remlit.snowdrop.model.Relationship
 import site.remlit.snowdrop.model.Status
 import site.remlit.snowdrop.model.request.MuteAccountRequest
 import site.remlit.snowdrop.model.request.UpdateFollowRequest
+import site.remlit.snowdrop.newSettings
 import site.remlit.snowdrop.util.LocalNavController
 import site.remlit.snowdrop.util.LocalSnackbarController
 import site.remlit.snowdrop.util.atRoute
@@ -119,7 +120,6 @@ import site.remlit.snowdrop.util.extension.toLocalizedString
 import site.remlit.snowdrop.util.getCurrentAccountHost
 import site.remlit.snowdrop.util.getCurrentAccountObjectFlow
 import site.remlit.snowdrop.util.getFeature
-import site.remlit.snowdrop.util.settings
 import site.remlit.snowdrop.util.translation
 import site.remlit.snowdrop.util.update
 import site.remlit.snowdrop.util.vibrate
@@ -191,7 +191,6 @@ import kotlin.time.Instant
 const val headerHeight = 200
 
 @Composable
-@OptIn(ExperimentalSettingsApi::class)
 fun ProfileView(
 	id: String,
 	setViewingProfileHandle: ((handle: String) -> Unit)? = null // hoisted up to app to make the mention fab work
@@ -206,9 +205,6 @@ fun ProfileView(
 	val coroutineScope = rememberCoroutineScope()
 
 	/* Preferences */
-	val hideFollowCounters by remember { settings.getBooleanFlow("hide_follow_counters", false) }
-		.collectAsStateWithLifecycle(false)
-
 	val useCircularAvatars = remember { blockingSettings.getBoolean("use_circular_avatars", false) }
 
 	/* View variables */
@@ -783,7 +779,7 @@ fun ProfileView(
 									)
 								}
 
-								if (!hideFollowCounters)
+								if (!newSettings.value.global.wellbeing.hideFollowCounters)
 									Row(
 										modifier = Modifier.padding(top = 10.dp),
 										horizontalArrangement = Arrangement.spacedBy(10.dp)

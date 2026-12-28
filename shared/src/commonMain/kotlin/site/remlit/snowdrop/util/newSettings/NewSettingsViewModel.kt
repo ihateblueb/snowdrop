@@ -17,9 +17,9 @@ class NewSettingsViewModel : ViewModel() {
 			initialValue = NewSettings()
 		)
 
-	fun flipBoolean(key: Preferences.Key<Boolean>) {
+	fun flipBoolean(key: Preferences.Key<Boolean>, value: Boolean) {
 		viewModelScope.launch {
-			newSettingsRepository.flipBoolean(key)
+			newSettingsRepository.putBoolean(key, value)
 		}
 	}
 }

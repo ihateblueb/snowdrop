@@ -765,7 +765,8 @@ fun Status(
 												verticalAlignment = Alignment.CenterVertically
 											) {
 												Reaction(it, showTooltip = false)
-												if (!newSettings.value.hideInteractionCounters) Text("${it.count}")
+												if (!newSettings.value.global.wellbeing.hideInteractionCounters)
+													Text("${it.count}")
 											}
 										}
 									}

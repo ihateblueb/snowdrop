@@ -13,29 +13,23 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.russhwolf.settings.ExperimentalSettingsApi
 import org.jetbrains.compose.resources.stringResource
 import site.remlit.snowdrop.component.NavigationBackButton
 import site.remlit.snowdrop.component.ViewSurface
 import site.remlit.snowdrop.newSettings
 import site.remlit.snowdrop.newSettingsKeys
-import site.remlit.snowdrop.newSettingsVM
 import site.remlit.snowdrop.util.ListItemShape
 import site.remlit.snowdrop.util.LocalNavController
-import site.remlit.snowdrop.util.blockingSettings
 import site.remlit.snowdrop.util.listItemClip
-import site.remlit.snowdrop.util.settings
+import site.remlit.snowdrop.util.newSettings.flip
 import snowdrop.shared.generated.resources.Res
 import snowdrop.shared.generated.resources.hide_follow_counters
 import snowdrop.shared.generated.resources.hide_interaction_counters
 import snowdrop.shared.generated.resources.hide_unread_notifications_badge
 import snowdrop.shared.generated.resources.wellbeing
 
-@OptIn(ExperimentalSettingsApi::class)
 @Composable
 fun WellbeingSettingsView() = ViewSurface {
 	val navHandler = LocalNavController.current
@@ -59,21 +53,22 @@ fun WellbeingSettingsView() = ViewSurface {
 					headlineContent = { Text(stringResource(Res.string.hide_interaction_counters)) },
 					trailingContent = {
 						Switch(
-							newSettings.value.hideInteractionCounters,
-							onCheckedChange = { newSettingsVM.flipBoolean(newSettingsKeys.GLOBAL_HIDE_INTERACTION_COUNTERS) }
+							newSettings.value.global.wellbeing.hideInteractionCounters,
+							onCheckedChange = {
+								newSettings.value.global.wellbeing.hideInteractionCounters
+									.flip(newSettingsKeys.GLOBAL_WELLBEING_HIDE_INTERACTION_COUNTERS)
+							}
 						)
 					},
 					modifier = Modifier.clickable {
-						newSettingsVM.flipBoolean(newSettingsKeys.GLOBAL_HIDE_INTERACTION_COUNTERS)
+						newSettings.value.global.wellbeing.hideInteractionCounters
+							.flip(newSettingsKeys.GLOBAL_WELLBEING_HIDE_INTERACTION_COUNTERS)
 					},
 					colors = ListItemDefaults.colors().copy(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)
 				)
 			}
 		}
 		item {
-			val hideFollowCounters by settings.getBooleanFlow("hide_follow_counters", false)
-				.collectAsStateWithLifecycle(false)
-
 			Card(
 				modifier = Modifier.listItemClip(1, 3).padding(bottom = 2.dp),
 				shape = ListItemShape(1, 3),
@@ -82,21 +77,22 @@ fun WellbeingSettingsView() = ViewSurface {
 					headlineContent = { Text(stringResource(Res.string.hide_follow_counters)) },
 					trailingContent = {
 						Switch(
-							hideFollowCounters,
-							onCheckedChange = { blockingSettings.putBoolean("hide_follow_counters", it) }
+							newSettings.value.global.wellbeing.hideFollowCounters,
+							onCheckedChange = {
+								newSettings.value.global.wellbeing.hideFollowCounters
+									.flip(newSettingsKeys.GLOBAL_WELLBEING_HIDE_FOLLOW_COUNTERS)
+							}
 						)
 					},
 					modifier = Modifier.clickable {
-						blockingSettings.putBoolean("hide_follow_counters", !hideFollowCounters)
+						newSettings.value.global.wellbeing.hideFollowCounters
+							.flip(newSettingsKeys.GLOBAL_WELLBEING_HIDE_FOLLOW_COUNTERS)
 					},
 					colors = ListItemDefaults.colors().copy(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)
 				)
 			}
 		}
 		item {
-			val hideUnreadNotificationsBadge by settings.getBooleanFlow("hide_unread_notifications_badge", false)
-				.collectAsStateWithLifecycle(false)
-
 			Card(
 				modifier = Modifier.listItemClip(2, 3),
 				shape = ListItemShape(2, 3),
@@ -105,12 +101,16 @@ fun WellbeingSettingsView() = ViewSurface {
 					headlineContent = { Text(stringResource(Res.string.hide_unread_notifications_badge)) },
 					trailingContent = {
 						Switch(
-							hideUnreadNotificationsBadge,
-							onCheckedChange = { blockingSettings.putBoolean("hide_unread_notifications_badge", it) }
+							newSettings.value.global.wellbeing.hideUnreadNotificationsBadge,
+							onCheckedChange = {
+								newSettings.value.global.wellbeing.hideUnreadNotificationsBadge
+									.flip(newSettingsKeys.GLOBAL_WELLBEING_HIDE_UNREAD_NOTIFICATIONS_BADGE)
+							}
 						)
 					},
 					modifier = Modifier.clickable {
-						blockingSettings.putBoolean("hide_unread_notifications_badge", !hideUnreadNotificationsBadge)
+						newSettings.value.global.wellbeing.hideUnreadNotificationsBadge
+							.flip(newSettingsKeys.GLOBAL_WELLBEING_HIDE_UNREAD_NOTIFICATIONS_BADGE)
 					},
 					colors = ListItemDefaults.colors().copy(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)
 				)

@@ -224,7 +224,7 @@ fun StatusFooter(
 				null
 			)
 
-			if (!newSettings.value.hideInteractionCounters)
+			if (!newSettings.value.global.wellbeing.hideInteractionCounters)
 				Text(realStatus.repliesCount.toFormatShort())
 		}
 
@@ -247,7 +247,7 @@ fun StatusFooter(
 					null
 				)
 
-				if (!newSettings.value.hideInteractionCounters)
+				if (!newSettings.value.global.wellbeing.hideInteractionCounters)
 					Text(realStatus.reblogsCount.toFormatShort())
 			} else {
 				Icon(
@@ -292,7 +292,7 @@ fun StatusFooter(
 				null
 			)
 
-			if (!newSettings.value.hideInteractionCounters)
+			if (!newSettings.value.global.wellbeing.hideInteractionCounters)
 				Text(realStatus.favouritesCount.toFormatShort())
 		}
 

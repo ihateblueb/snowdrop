@@ -361,8 +361,6 @@ fun App(
 				.collectAsStateWithLifecycle(true)
 			val showNavigationBarPills by remember { settings.getBooleanFlow("show_navigation_bar_pills", true) }
 				.collectAsStateWithLifecycle(true)
-			val hideUnreadNotificationsBadge by remember { settings.getBooleanFlow("hide_unread_notifications_badge", false) }
-				.collectAsStateWithLifecycle(false)
 
 
 			@Composable
@@ -398,7 +396,8 @@ fun App(
 										interactionSource = navigationBarInteractionSource(item),
 										icon = {
 											if (item == NavigationBarOption.Notifications &&
-												showUnreadNotificationsBadge && !hideUnreadNotificationsBadge)
+												showUnreadNotificationsBadge &&
+												!newSettings.value.global.wellbeing.hideUnreadNotificationsBadge)
 
 												BadgedBox(badge = { Badge() }) {
 													NavigationBarIcon(item, selected = atRoute(item.toRouteClass(), currentDest))
@@ -436,7 +435,8 @@ fun App(
 									interactionSource = navigationBarInteractionSource(item),
 									icon = {
 										if (item == NavigationBarOption.Notifications &&
-											showUnreadNotificationsBadge && !hideUnreadNotificationsBadge)
+											showUnreadNotificationsBadge &&
+											!newSettings.value.global.wellbeing.hideUnreadNotificationsBadge)
 
 											BadgedBox(badge = { Badge() }) {
 												NavigationBarIcon(item, selected = atRoute(item.toRouteClass(), currentDest))

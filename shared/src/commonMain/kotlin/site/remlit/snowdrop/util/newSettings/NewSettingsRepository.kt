@@ -5,20 +5,28 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import site.remlit.snowdrop.newSettingsKeys
+import site.remlit.snowdrop.newSettingsKeys as keys
+
+val wbDefaults = WellbeingSettings()
 
 class NewSettingsRepository(
 	private val dataStore: DataStore<Preferences>
 ) {
-	val newSettingsFlow: Flow<NewSettings> = dataStore.data.map { preferences ->
+	val newSettingsFlow: Flow<NewSettings> = dataStore.data.map { settings ->
 		NewSettings(
-			hideInteractionCounters = preferences[newSettingsKeys.GLOBAL_HIDE_INTERACTION_COUNTERS] ?: false
+			global = GlobalSettings(
+				wellbeing = WellbeingSettings(
+					hideInteractionCounters      = settings[keys.GLOBAL_WELLBEING_HIDE_INTERACTION_COUNTERS]       ?: wbDefaults.hideInteractionCounters,
+					hideFollowCounters           = settings[keys.GLOBAL_WELLBEING_HIDE_FOLLOW_COUNTERS]            ?: wbDefaults.hideFollowCounters,
+					hideUnreadNotificationsBadge = settings[keys.GLOBAL_WELLBEING_HIDE_UNREAD_NOTIFICATIONS_BADGE] ?: wbDefaults.hideUnreadNotificationsBadge,
+				),
+			)
 		)
 	}
 
-	suspend fun flipBoolean(key: Preferences.Key<Boolean>) {
+	suspend fun putBoolean(key: Preferences.Key<Boolean>, value: Boolean) {
 		dataStore.edit { preferences ->
-			preferences[key] = preferences[key] == false
+			preferences[key] = value
 		}
 	}
 }

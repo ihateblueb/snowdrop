@@ -24,6 +24,7 @@ import site.remlit.snowdrop.api.notifications.getNotifications
 import site.remlit.snowdrop.api.verifyCredentials
 import site.remlit.snowdrop.model.Account
 import site.remlit.snowdrop.model.NavigationBarOption
+import site.remlit.snowdrop.newSettings
 import site.remlit.snowdrop.util.cache.getCacheEntry
 import site.remlit.snowdrop.util.cache.putCacheEntry
 import site.remlit.snowdrop.util.log.debug
@@ -309,7 +310,7 @@ fun checkForUnreadNotifications(
 	snackbarHostState: SnackbarHostState,
 	hapticFeedback: HapticFeedback
 ) = bgIO {
-	if (!blockingSettings.getBoolean("hide_unread_notifications_badge", false)) {
+	if (!newSettings.value.global.wellbeing.hideUnreadNotificationsBadge) {
 		// todo: iceshrimp.js doesn't support markers, we need to add an alternate
 		// 		 implementation for them. we should store a last seen id locally to use
 		// 		 in place of the marker one.
