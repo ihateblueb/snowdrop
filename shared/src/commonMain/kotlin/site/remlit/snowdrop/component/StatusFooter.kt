@@ -58,6 +58,7 @@ import site.remlit.snowdrop.model.Account
 import site.remlit.snowdrop.model.ApiResponse
 import site.remlit.snowdrop.model.Status
 import site.remlit.snowdrop.model.request.TranslateStatusRequest
+import site.remlit.snowdrop.newSettings
 import site.remlit.snowdrop.util.BoostColor
 import site.remlit.snowdrop.util.LikeColor
 import site.remlit.snowdrop.util.LocalNavController
@@ -173,8 +174,6 @@ fun StatusFooter(
 	val favoriteButtonIcon by settings.getIntFlow("favorite_button_icon", 0)
 		.collectAsStateWithLifecycle(blockingSettings.getInt("favorite_button_icon", 0))
 
-	val hideInteractionCounters = remember { blockingSettings.getBoolean("hide_interaction_counters", false) }
-
 
 	@Composable
 	fun FooterButton(
@@ -225,7 +224,7 @@ fun StatusFooter(
 				null
 			)
 
-			if (!hideInteractionCounters)
+			if (!newSettings.value.hideInteractionCounters)
 				Text(realStatus.repliesCount.toFormatShort())
 		}
 
@@ -248,7 +247,7 @@ fun StatusFooter(
 					null
 				)
 
-				if (!hideInteractionCounters)
+				if (!newSettings.value.hideInteractionCounters)
 					Text(realStatus.reblogsCount.toFormatShort())
 			} else {
 				Icon(
@@ -293,7 +292,7 @@ fun StatusFooter(
 				null
 			)
 
-			if (!hideInteractionCounters)
+			if (!newSettings.value.hideInteractionCounters)
 				Text(realStatus.favouritesCount.toFormatShort())
 		}
 

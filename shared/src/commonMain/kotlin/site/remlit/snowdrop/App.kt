@@ -47,6 +47,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -59,8 +60,10 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.zIndex
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -101,6 +104,10 @@ import site.remlit.snowdrop.util.getScreenWidth
 import site.remlit.snowdrop.util.log.debug
 import site.remlit.snowdrop.util.mapToNavigationOptions
 import site.remlit.snowdrop.util.navigationBarInteractionSource
+import site.remlit.snowdrop.util.newSettings.NewSettings
+import site.remlit.snowdrop.util.newSettings.NewSettingsKeys
+import site.remlit.snowdrop.util.newSettings.NewSettingsRepository
+import site.remlit.snowdrop.util.newSettings.NewSettingsViewModel
 import site.remlit.snowdrop.util.safeReturnable
 import site.remlit.snowdrop.util.showAccountSwitcher
 import site.remlit.snowdrop.util.showUnreadNotificationsBadge
@@ -212,9 +219,22 @@ val bottomNavExitAnimation = slideOutVertically(targetOffsetY = { it }) + fadeOu
 
 var wide = false
 
+lateinit var newSettingsRepository: NewSettingsRepository
+lateinit var newSettingsKeys: NewSettingsKeys
+lateinit var newSettingsVM: NewSettingsViewModel
+lateinit var newSettings: State<NewSettings>
 @Composable
 @OptIn(ExperimentalSettingsApi::class, ExperimentalMaterial3Api::class)
-fun App() = safe {
+fun App(
+	newSettingsDataStore: DataStore<Preferences>
+) = safe {
+	// new settings stuff
+	newSettingsKeys = NewSettingsKeys()
+	newSettingsRepository = NewSettingsRepository(newSettingsDataStore)
+	newSettingsVM = viewModel { NewSettingsViewModel() } // can't use 'viewModel()' here because ios :frown:
+	newSettings = newSettingsVM.newSettingsFlow.collectAsStateWithLifecycle()
+
+
 	LaunchedEffect(Unit) {
 		setupAppSettings()
 		setupCache()

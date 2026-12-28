@@ -17,6 +17,9 @@ dependencies {
 
 	implementation(libs.androidx.activity.compose)
 
+	implementation(libs.androidx.datastore.core)
+	implementation(libs.androidx.datastore.preferences.core)
+
 	implementation(libs.compose.uiToolingPreview)
     implementation(libs.androidx.browser)
     debugImplementation(libs.compose.uiTooling)

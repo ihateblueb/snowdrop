@@ -72,6 +72,7 @@ import site.remlit.snowdrop.api.statuses.unreactFromStatus
 import site.remlit.snowdrop.model.Status
 import site.remlit.snowdrop.model.Account
 import site.remlit.snowdrop.model.MastodonQuote
+import site.remlit.snowdrop.newSettings
 import site.remlit.snowdrop.util.LocalStatusStateController
 import site.remlit.snowdrop.util.LocalNavController
 import site.remlit.snowdrop.util.LocalSnackbarController
@@ -140,8 +141,6 @@ fun Status(
 	val statusStateController = LocalStatusStateController.current
 	val cwState = statusStateController.cw
 	val filteredState = statusStateController.filtered
-
-	val hideInteractionCounters = remember { blockingSettings.getBoolean("hide_interaction_counters", false) }
 
 	// this exists so we can make sure other LaunchedEffects don't run until their key changes
 	var firstCompositionDone by remember { mutableStateOf(false) }
@@ -766,7 +765,7 @@ fun Status(
 												verticalAlignment = Alignment.CenterVertically
 											) {
 												Reaction(it, showTooltip = false)
-												if (!hideInteractionCounters) Text("${it.count}")
+												if (!newSettings.value.hideInteractionCounters) Text("${it.count}")
 											}
 										}
 									}

@@ -21,6 +21,9 @@ import com.russhwolf.settings.ExperimentalSettingsApi
 import org.jetbrains.compose.resources.stringResource
 import site.remlit.snowdrop.component.NavigationBackButton
 import site.remlit.snowdrop.component.ViewSurface
+import site.remlit.snowdrop.newSettings
+import site.remlit.snowdrop.newSettingsKeys
+import site.remlit.snowdrop.newSettingsVM
 import site.remlit.snowdrop.util.ListItemShape
 import site.remlit.snowdrop.util.LocalNavController
 import site.remlit.snowdrop.util.blockingSettings
@@ -48,9 +51,6 @@ fun WellbeingSettingsView() = ViewSurface {
 		modifier = Modifier.padding(horizontal = 10.dp)
 	) {
 		item {
-			val hideInteractionCounters by settings.getBooleanFlow("hide_interaction_counters", false)
-				.collectAsStateWithLifecycle(false)
-
 			Card(
 				modifier = Modifier.listItemClip(0, 3).padding(bottom = 2.dp),
 				shape = ListItemShape(0, 3),
@@ -59,12 +59,12 @@ fun WellbeingSettingsView() = ViewSurface {
 					headlineContent = { Text(stringResource(Res.string.hide_interaction_counters)) },
 					trailingContent = {
 						Switch(
-							hideInteractionCounters,
-							onCheckedChange = { blockingSettings.putBoolean("hide_interaction_counters", it) }
+							newSettings.value.hideInteractionCounters,
+							onCheckedChange = { newSettingsVM.flipBoolean(newSettingsKeys.GLOBAL_HIDE_INTERACTION_COUNTERS) }
 						)
 					},
 					modifier = Modifier.clickable {
-						blockingSettings.putBoolean("hide_interaction_counters", !hideInteractionCounters)
+						newSettingsVM.flipBoolean(newSettingsKeys.GLOBAL_HIDE_INTERACTION_COUNTERS)
 					},
 					colors = ListItemDefaults.colors().copy(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)
 				)

@@ -89,6 +89,9 @@ kotlin {
 			implementation(libs.zoomimage.compose)
 			implementation(libs.filekit.core)
 			implementation(libs.filekit.dialogs.compose)
+
+			implementation(libs.androidx.datastore.core)
+			implementation(libs.androidx.datastore.preferences.core)
 		}
 	}
 }
