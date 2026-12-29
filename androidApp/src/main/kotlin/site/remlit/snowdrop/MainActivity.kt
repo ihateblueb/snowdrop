@@ -6,7 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.remember
 import site.remlit.snowdrop.util.ExternalUriHandler
-import site.remlit.snowdrop.util.newSettings.createDataStoreAndroid
+import site.remlit.snowdrop.util.newSettings.dataStore
 
 class MainActivity : ComponentActivity() {
 	override fun onCreate(savedInstanceState: Bundle?) {
@@ -25,7 +25,7 @@ class MainActivity : ComponentActivity() {
 
 		setContent {
 			App(
-				newSettingsDataStore = remember { createDataStoreAndroid(applicationContext) }
+				newSettingsDataStore = remember { dataStore }
 			)
 		}
 	}

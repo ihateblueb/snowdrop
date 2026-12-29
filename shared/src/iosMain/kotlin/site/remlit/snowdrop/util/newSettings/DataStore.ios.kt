@@ -8,8 +8,8 @@ import platform.Foundation.NSFileManager
 import platform.Foundation.NSUserDomainMask
 
 @OptIn(ExperimentalForeignApi::class)
-fun createDataStoreIOS(): DataStore<Preferences> {
-	return createDataStoreWithPath(
+val dataStore: DataStore<Preferences> by lazy {
+	createDataStoreWithPath(
 		path = (NSFileManager.defaultManager.URLForDirectory(
 			directory = NSDocumentDirectory,
 			inDomain = NSUserDomainMask,
