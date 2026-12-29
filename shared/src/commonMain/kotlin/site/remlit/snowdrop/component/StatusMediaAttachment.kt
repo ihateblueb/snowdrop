@@ -45,6 +45,7 @@ import io.kamel.image.KamelImage
 import io.kamel.image.asyncPainterResource
 import org.jetbrains.compose.resources.painterResource
 import site.remlit.snowdrop.model.Status
+import site.remlit.snowdrop.newSettings
 import site.remlit.snowdrop.util.settings
 import site.remlit.snowdrop.util.translation
 import snowdrop.shared.generated.resources.Res
@@ -90,8 +91,6 @@ fun StatusMediaAttachment(
 
 	var itemModifier: Modifier = Modifier
 
-	val disableAttachmentsDownload by remember { settings.getBooleanFlow("disable_attachments_download", false) }
-		.collectAsStateWithLifecycle(false)
 	var overrideAttachmentDownload by remember { mutableStateOf(false) }
 	val type = attachment.type.split("/").first()
 
@@ -117,7 +116,7 @@ fun StatusMediaAttachment(
 			)
 		}
 
-		if (!disableAttachmentsDownload || overrideAttachmentDownload || !includeFallback) {
+		if (!newSettings.value.global.timeline.disableAttachmentsDownload || overrideAttachmentDownload || !includeFallback) {
 			when (type) {
 				"image" -> if (supportZoomGestures) {
 					val zoomState = rememberZoomState()

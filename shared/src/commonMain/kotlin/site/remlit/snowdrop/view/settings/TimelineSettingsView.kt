@@ -24,8 +24,12 @@ import site.remlit.snowdrop.component.NavigationBackButton
 import site.remlit.snowdrop.component.SettingOrder
 import site.remlit.snowdrop.component.SettingsCard
 import site.remlit.snowdrop.component.ViewSurface
+import site.remlit.snowdrop.newSettings
+import site.remlit.snowdrop.newSettingsKeys
 import site.remlit.snowdrop.util.LocalNavController
 import site.remlit.snowdrop.util.blockingSettings
+import site.remlit.snowdrop.util.newSettings.flip
+import site.remlit.snowdrop.util.newSettings.put
 import site.remlit.snowdrop.util.settings
 import site.remlit.snowdrop.util.translation
 import snowdrop.shared.generated.resources.Res
@@ -53,9 +57,6 @@ fun TimelineSettingsView() = ViewSurface {
 		modifier = Modifier.padding(horizontal = 10.dp)
 	) {
 		item {
-			val timelineLocked by settings.getBooleanFlow("timeline_locked", false)
-				.collectAsStateWithLifecycle(false)
-
 			SettingsCard(
 				order = SettingOrder.Start,
 				headlineContent = stringResource(Res.string.lock_timeline),
@@ -67,42 +68,46 @@ fun TimelineSettingsView() = ViewSurface {
 				},
 				trailingContent = {
 					Switch(
-						timelineLocked,
-						onCheckedChange = { blockingSettings.putBoolean("timeline_locked", it) }
+						newSettings.value.global.timeline.locked,
+						onCheckedChange = {
+							newSettings.value.global.timeline.locked
+								.flip(newSettingsKeys.GLOBAL_TIMELINE_LOCKED)
+						}
 					)
 				},
 				onClick = {
-					blockingSettings.putBoolean("timeline_locked", !timelineLocked)
+					newSettings.value.global.timeline.locked
+						.flip(newSettingsKeys.GLOBAL_TIMELINE_LOCKED)
 				}
 			)
 		}
 		item {
-			val disableAttachmentsDownload by settings.getBooleanFlow("disable_attachments_download", false)
-				.collectAsStateWithLifecycle(false)
-
 			SettingsCard(
 				order = SettingOrder.End,
 				headlineContent = stringResource(Res.string.disable_attachments_download),
 				trailingContent = {
 					Switch(
-						disableAttachmentsDownload,
-						onCheckedChange = { blockingSettings.putBoolean("disable_attachments_download", it) }
+						newSettings.value.global.timeline.disableAttachmentsDownload,
+						onCheckedChange = {
+							newSettings.value.global.timeline.disableAttachmentsDownload
+								.flip(newSettingsKeys.GLOBAL_TIMELINE_DISABLE_ATTACHMENTS_DOWNLOAD)
+						}
 					)
 				},
 				onClick = {
-					blockingSettings.putBoolean("disable_attachments_download", !disableAttachmentsDownload)
+					newSettings.value.global.timeline.disableAttachmentsDownload
+						.flip(newSettingsKeys.GLOBAL_TIMELINE_DISABLE_ATTACHMENTS_DOWNLOAD)
 				}
 			)
 		}
 		item {
-			val postsPerPage = blockingSettings.getInt("posts_per_page", 30)
 			val sliderState = rememberSliderState(
-				value = postsPerPage.toFloat(),
+				value = newSettings.value.global.timeline.postsPerPage.toFloat(),
 				valueRange = 15f..40f,
 				steps = 4
 			).apply {
 				onValueChangeFinished = {
-					blockingSettings.putInt("posts_per_page", value.roundToInt())
+					value.roundToInt().put(newSettingsKeys.GLOBAL_TIMELINE_POSTS_PER_PAGE)
 				}
 			}
 
@@ -122,14 +127,13 @@ fun TimelineSettingsView() = ViewSurface {
 			)
 		}
 		item {
-			val notifsPerPage = blockingSettings.getInt("notifs_per_page", 100)
 			val sliderState = rememberSliderState(
-				value = notifsPerPage.toFloat(),
+				value = newSettings.value.global.timeline.notifsPerPage.toFloat(),
 				valueRange = 15f..100f,
 				steps = 16
 			).apply {
 				onValueChangeFinished = {
-					blockingSettings.putInt("notifs_per_page", value.roundToInt())
+					value.roundToInt().put(newSettingsKeys.GLOBAL_TIMELINE_NOTIFS_PER_PAGE)
 				}
 			}
 

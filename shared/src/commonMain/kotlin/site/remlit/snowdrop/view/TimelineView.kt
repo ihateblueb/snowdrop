@@ -51,6 +51,8 @@ import site.remlit.snowdrop.component.dropdown.MenuDivider
 import site.remlit.snowdrop.component.dropdown.PreparedDropdownMenu
 import site.remlit.snowdrop.model.ApiResponse
 import site.remlit.snowdrop.model.Status
+import site.remlit.snowdrop.newSettings
+import site.remlit.snowdrop.newSettingsKeys
 import site.remlit.snowdrop.util.LocalNavController
 import site.remlit.snowdrop.util.LocalSnackbarController
 import site.remlit.snowdrop.util.atRoute
@@ -58,6 +60,8 @@ import site.remlit.snowdrop.util.blockingSettings
 import site.remlit.snowdrop.util.cache.fetchLists
 import site.remlit.snowdrop.util.extension.getPreparedDropdownMenuItemShape
 import site.remlit.snowdrop.util.getFeature
+import site.remlit.snowdrop.util.newSettings.flip
+import site.remlit.snowdrop.util.newSettings.setTrue
 import site.remlit.snowdrop.util.settings
 import site.remlit.snowdrop.util.vibrate
 import site.remlit.snowdrop.util.waitUntil
@@ -108,11 +112,6 @@ fun TimelineView() = ViewSurface {
 		val listState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
 
 		var refreshKey by rememberSaveable { mutableStateOf(0) }
-
-		val timelineLocked by remember { settings.getBooleanFlow("timeline_locked", false) }
-			.collectAsStateWithLifecycle(false)
-		val timelineLockedPromptSeen by remember { settings.getBooleanFlow("timeline_locked_prompt_seen", false) }
-			.collectAsStateWithLifecycle(false)
 
 		val lists by remember { fetchLists(snackbarController) }
 			.collectAsStateWithLifecycle(null)
@@ -350,16 +349,17 @@ fun TimelineView() = ViewSurface {
 				) {
 					DropdownMenuItem(
 						leadingIcon = {
-							if (timelineLocked) Icon(painterResource(Res.drawable.icon_lock_open_right_24px), null)
+							if (newSettings.value.global.timeline.locked) Icon(painterResource(Res.drawable.icon_lock_open_right_24px), null)
 							else Icon(painterResource(Res.drawable.icon_lock_24px), null)
 						},
 						text = {
-							if (timelineLocked) Text(stringResource(Res.string.unlock))
+							if (newSettings.value.global.timeline.locked) Text(stringResource(Res.string.unlock))
 							else Text(stringResource(Res.string.lock))
 						},
 						shape = MenuDefaults.standaloneItemShape,
 						onClick = {
-							blockingSettings.putBoolean("timeline_locked", !timelineLocked)
+							newSettings.value.global.timeline.locked
+								.flip(newSettingsKeys.GLOBAL_TIMELINE_LOCKED)
 							showDropdown = false
 						}
 					)
@@ -389,7 +389,7 @@ fun TimelineView() = ViewSurface {
 		//</editor-fold>
 
 		//<editor-fold name="Lock timeline info popup">
-		if (timelineLocked && !timelineLockedPromptSeen) {
+		if (newSettings.value.global.timeline.locked && !newSettings.value.oneTime.timelineLockedPromptSeen) {
 			AlertDialog(
 				title = { Text(stringResource(Res.string.lock_timeline)) },
 				text = {
@@ -398,10 +398,16 @@ fun TimelineView() = ViewSurface {
 						Text(stringResource(Res.string.this_popup_wont_appear_again))
 					}
 				},
-				onDismissRequest = { blockingSettings.putBoolean("timeline_locked_prompt_seen", true) },
+				onDismissRequest = {
+					newSettings.value.oneTime.timelineLockedPromptSeen
+						.setTrue(newSettingsKeys.ONETIME_TIMELINE_LOCKED_PROMPT_SEEN)
+				},
 				confirmButton = {
 					TextButton(
-						onClick = { blockingSettings.putBoolean("timeline_locked_prompt_seen", true) }
+						onClick = {
+							newSettings.value.oneTime.timelineLockedPromptSeen
+								.setTrue(newSettingsKeys.ONETIME_TIMELINE_LOCKED_PROMPT_SEEN)
+						}
 					) {
 						Text(stringResource(Res.string.ok))
 					}

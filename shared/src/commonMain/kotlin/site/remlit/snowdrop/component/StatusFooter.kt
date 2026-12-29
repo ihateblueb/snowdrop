@@ -168,9 +168,6 @@ fun StatusFooter(
 	val appendReOnReplies by settings.getBooleanFlow("append_re_on_replies", true)
 		.collectAsStateWithLifecycle(true)
 
-	val timelineLocked by settings.getBooleanFlow("timeline_locked", false)
-		.collectAsStateWithLifecycle(blockingSettings.getBoolean("timeline_locked", false))
-
 	val favoriteButtonIcon by settings.getIntFlow("favorite_button_icon", 0)
 		.collectAsStateWithLifecycle(blockingSettings.getInt("favorite_button_icon", 0))
 
@@ -185,7 +182,7 @@ fun StatusFooter(
 		TextButton(
 			onClick = onClick,
 			colors = colors ?: ButtonDefaults.textButtonColors(),
-			enabled = (!lockable || !timelineLocked) && enabled == true
+			enabled = (!lockable || !newSettings.value.global.timeline.locked) && enabled == true
 		) {
 			Row(
 				verticalAlignment = Alignment.CenterVertically,

@@ -22,4 +22,10 @@ class NewSettingsViewModel : ViewModel() {
 			newSettingsRepository.putBoolean(key, value)
 		}
 	}
+
+	fun putInt(key: Preferences.Key<Int>, value: Int) {
+		viewModelScope.launch {
+			newSettingsRepository.putInt(key, value)
+		}
+	}
 }
