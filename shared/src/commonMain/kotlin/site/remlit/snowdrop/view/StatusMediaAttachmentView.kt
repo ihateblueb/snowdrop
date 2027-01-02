@@ -281,7 +281,7 @@ fun StatusMediaAttachmentView(id: String, startingPosition: Int = 0) = ViewSurfa
 						StatusMediaAttachment(
 							media,
 							includeFallback = false,
-							showVideoProgress = true,
+							showPlayerProgress = true,
 							onVideoPlayerStateChange = { state ->
 								showDecorations = !state.isPlaying
 							},

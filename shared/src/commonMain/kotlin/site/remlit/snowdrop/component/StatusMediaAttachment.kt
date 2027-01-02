@@ -6,10 +6,12 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
@@ -46,10 +48,10 @@ import io.kamel.image.asyncPainterResource
 import org.jetbrains.compose.resources.painterResource
 import site.remlit.snowdrop.model.Status
 import site.remlit.snowdrop.newSettings
-import site.remlit.snowdrop.util.settings
 import site.remlit.snowdrop.util.translation
 import snowdrop.shared.generated.resources.Res
 import snowdrop.shared.generated.resources.icon_download_24px
+import snowdrop.shared.generated.resources.icon_headphones_24px
 import snowdrop.shared.generated.resources.icon_open_in_new_24px
 import snowdrop.shared.generated.resources.load_attachment
 import snowdrop.shared.generated.resources.media_type
@@ -71,14 +73,13 @@ import snowdrop.shared.generated.resources.unknown_media_type_x
  *
  * @since 0.0.4-alpha
  * */
-@OptIn(ExperimentalSettingsApi::class)
 @Composable
 fun StatusMediaAttachment(
 	attachment: Status.MediaAttachment,
 	includeFallback: Boolean,
 
 	initialPlayerState: InitialPlayerState = InitialPlayerState.PAUSE,
-	showVideoProgress: Boolean = false,
+	showPlayerProgress: Boolean = false,
 	onVideoPlayerStateChange: (VideoPlayerState) -> Unit = {},
 
 	supportZoomGestures: Boolean = false,
@@ -113,7 +114,16 @@ fun StatusMediaAttachment(
 					.background(MaterialTheme.colorScheme.surfaceContainerHigh)
 					.height(200.dp)
 					.fillMaxWidth()
-			)
+			) {
+				if (attachment.type == "audio") {
+					Row(
+						modifier = Modifier.align(Alignment.TopEnd)
+							.padding(10.dp)
+					) {
+						Icon(painterResource(Res.drawable.icon_headphones_24px), null)
+					}
+				}
+			}
 		}
 
 		if (!newSettings.value.global.timeline.disableAttachmentsDownload || overrideAttachmentDownload || !includeFallback) {
@@ -169,9 +179,17 @@ fun StatusMediaAttachment(
 					VideoPlayer(
 						url = attachment.url,
 						initialPlayerState = initialPlayerState,
-						showProgress = showVideoProgress,
-						clickToPause = showVideoProgress,
+						showProgress = showPlayerProgress,
+						clickToPause = showPlayerProgress,
 						onPlayerStateChange = onVideoPlayerStateChange
+					)
+				}
+
+				"audio" -> {
+					AudioPlayer(
+						url = attachment.url,
+						showProgress = showPlayerProgress,
+						clickToPause = showPlayerProgress
 					)
 				}
 
